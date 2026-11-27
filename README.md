@@ -38,6 +38,13 @@ The code also provides the `aspect-v3-eleven-metric` evaluator for new or explic
 rescored runs. These schemas are versioned separately and are never silently mixed;
 see [`docs/RESULT_SCHEMAS.md`](docs/RESULT_SCHEMAS.md).
 
+The revised manuscript's fixed-denominator, plan-valid outcome aggregation is
+published separately under
+[`results/manuscript_v1_gated/`](results/manuscript_v1_gated/). It includes the
+complete 22-by-648 case grid, all-model per-case DRQ, the exact Table 3/Table 4 and
+Figure 6/Figure 7 value files, hashes, and the public reproduction script
+[`scripts/generate_gated_figures.py`](scripts/generate_gated_figures.py).
+
 ## Repository contents
 
 ```text
@@ -54,6 +61,7 @@ docs/
   WORKFLOW_GROUND_TRUTH.md
   V1_TO_V3.md
 scripts/
+  generate_gated_figures.py  # fixed-denominator manuscript outcome aggregation
   validate_release.py         # public-release hygiene gate
   rescore_runs_to_*.py        # metric aggregation utilities
 src/
@@ -63,6 +71,8 @@ src/
   tools/                      # glycomics analysis tools
   metrics/                    # current eleven-metric evaluator
 tests/
+results/
+  manuscript_v1_gated/       # auditable revised-manuscript value files
 ```
 
 Intentionally absent: benchmark data, hidden truth, clean/oracle matrices, raw model

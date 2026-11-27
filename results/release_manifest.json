@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "dataset_release": "manuscript-v1",
   "dataset_repository": "prirdata4ai/GlycoDA-Bench",
   "dataset_revision": "manuscript-v1.0.0",
@@ -13,7 +13,16 @@
   "scenario_index_sha256": "144af14a8f67a39dfc72277f9bdfeb97046013912c8ac6bd710ec3fc7c55799e",
   "model_count": 22,
   "case_count_per_model": 648,
-  "aggregation_rule": "Means use rows with run_status=completed; skipped rows remain in counts. Model identifiers are normalized by configs/models/reported_models.yaml; raw model_name values remain recorded in raw_model_name_counts.",
+  "aggregation_rule": "Compact model_summary.csv and stratified_summary.csv means use rows with run_status=completed; skipped rows remain in counts. Model identifiers are normalized by configs/models/reported_models.yaml; raw model_name values remain recorded in raw_model_name_counts.",
+  "manuscript_gated_artifacts": {
+    "aggregation_schema_id": "legacy-v1-manuscript-gated",
+    "source_metric_schema_id": "legacy-v1-report",
+    "directory": "results/manuscript_v1_gated",
+    "manifest": "results/manuscript_v1_gated/manifest.json",
+    "gate_rule": "plan_valid == true AND run_status == completed",
+    "denominator_rule": "fixed benchmark or stratum size; invalid and missing rows remain in the denominator",
+    "combined_per_case_drq_file": "results/manuscript_v1_gated/gated_case_metrics.csv"
+  },
   "metrics": [
     "plan_score",
     "execution_score",

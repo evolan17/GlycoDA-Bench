@@ -91,6 +91,12 @@ def test_builder_normalizes_aliases_and_uses_completed_rows_for_means(tmp_path: 
     assert manifest["source_dataset_repository"] == "xiaokui17/glycoforge_benchmark_648"
     assert manifest["source_dataset_commit"] == "0c3aacd0045ec3e87476689e8187376c3e41cd5c"
     assert manifest["current_evaluator_schema_id"] == "aspect-v3-eleven-metric"
+    assert manifest["schema_version"] == 3
+    assert manifest["manuscript_gated_artifacts"]["aggregation_schema_id"] == "legacy-v1-manuscript-gated"
+    assert manifest["manuscript_gated_artifacts"]["directory"] == "results/manuscript_v1_gated"
+    assert manifest["aggregation_rule"].startswith(
+        "Compact model_summary.csv and stratified_summary.csv"
+    )
     assert manifest["models"][0]["normalized_model_name"] == "model-a"
     assert manifest["models"][0]["raw_model_name_counts"] == {"raw-a": 3, "raw-a-alias": 1}
 

@@ -25,6 +25,7 @@ STRATA = ("task_family", "complexity_tier", "signal_regime")
 ALLOWED_RUN_STATUSES = {"completed", "skipped"}
 METRIC_SCHEMA_ID = "legacy-v1-report"
 CURRENT_EVALUATOR_SCHEMA_ID = "aspect-v3-eleven-metric"
+MANUSCRIPT_GATED_AGGREGATION_SCHEMA_ID = "legacy-v1-manuscript-gated"
 DATASET_REVISION = "manuscript-v1.0.0"
 DATASET_REPOSITORY = "prirdata4ai/GlycoDA-Bench"
 DATASET_COMMIT = "987e7b792c36eefbb7b6cff11e04f685e720b53d"
@@ -196,7 +197,7 @@ def build_public_result_artifacts(
     pd.DataFrame(model_rows).to_csv(output_dir / "model_summary.csv", index=False)
     pd.DataFrame(stratum_rows).to_csv(output_dir / "stratified_summary.csv", index=False)
     release_manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
         "dataset_release": "manuscript-v1",
         "dataset_repository": DATASET_REPOSITORY,
         "dataset_revision": DATASET_REVISION,
@@ -215,10 +216,24 @@ def build_public_result_artifacts(
         "model_count": len(release_models),
         "case_count_per_model": expected_case_count,
         "aggregation_rule": (
-            "Means use rows with run_status=completed; skipped rows remain in counts. "
+            "Compact model_summary.csv and stratified_summary.csv means use rows with "
+            "run_status=completed; skipped rows remain in counts. "
             "Model identifiers are normalized by configs/models/reported_models.yaml; "
             "raw model_name values remain recorded in raw_model_name_counts."
         ),
+        "manuscript_gated_artifacts": {
+            "aggregation_schema_id": MANUSCRIPT_GATED_AGGREGATION_SCHEMA_ID,
+            "source_metric_schema_id": METRIC_SCHEMA_ID,
+            "directory": "results/manuscript_v1_gated",
+            "manifest": "results/manuscript_v1_gated/manifest.json",
+            "gate_rule": "plan_valid == true AND run_status == completed",
+            "denominator_rule": (
+                "fixed benchmark or stratum size; invalid and missing rows remain in the denominator"
+            ),
+            "combined_per_case_drq_file": (
+                "results/manuscript_v1_gated/gated_case_metrics.csv"
+            ),
+        },
         "metrics": list(SUMMARY_METRICS),
         "strata": list(STRATA),
         "models": release_models,

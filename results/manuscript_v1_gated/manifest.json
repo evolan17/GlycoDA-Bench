@@ -1,0 +1,44 @@
+{
+  "aggregation_schema_id": "legacy-v1-manuscript-gated",
+  "source_metric_schema_id": "legacy-v1-report",
+  "current_evaluator_schema_id": "aspect-v3-eleven-metric",
+  "dataset_repository": "prirdata4ai/GlycoDA-Bench",
+  "dataset_revision": "manuscript-v1.0.0",
+  "dataset_commit": "987e7b792c36eefbb7b6cff11e04f685e720b53d",
+  "model_count": 22,
+  "case_count_per_model": 648,
+  "case_grid_row_count": 14256,
+  "gate_rule": "plan_valid == true AND run_status == completed",
+  "invalid_case_contribution": 0,
+  "denominator_rule": "fixed benchmark or stratum size; invalid and missing rows remain in the denominator",
+  "rescored_with_current_evaluator": false,
+  "combined_per_case_drq_file": "gated_case_metrics.csv",
+  "metrics": ["DSR", "DRQ", "BRQ", "BSP"],
+  "artifacts": [
+    {
+      "file": "gated_case_metrics.csv",
+      "row_count": 14256,
+      "sha256": "38fad3da0b32e06b5b06e8deb79aebb30cb763f62da9a81eee50c257d2ac4338"
+    },
+    {
+      "file": "table3_gated_values.csv",
+      "row_count": 22,
+      "sha256": "d40ca34383b61e14fe3ec7d9dc2ac382b35548fd886db94f531951f8e7cf61b6"
+    },
+    {
+      "file": "figure6_gated_values.csv",
+      "row_count": 220,
+      "sha256": "53dea6d26f35c8130c0adea197114ca3399bbd4cc6563c9108cc62e92bd65b12"
+    },
+    {
+      "file": "figure7_gated_summary.csv",
+      "row_count": 12,
+      "sha256": "077bd979569c9af646afa3d7c246069fd505b5504df97973ce96905480346481"
+    },
+    {
+      "file": "table4_gated_values.csv",
+      "row_count": 3,
+      "sha256": "37753a9550ca3b3098eac689c0ad5efa5f22194fc0ff4456dfb0dbf048f245af"
+    }
+  ]
+}

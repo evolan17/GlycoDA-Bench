@@ -12,6 +12,7 @@ all 648 reported benchmark cases.
 | All 648 agent-visible manuscript cases, including abundance matrices, sample/feature metadata, task cards, case manifests, and `scenario_index.csv` | Hugging Face manuscript reproduction release `prirdata4ai/GlycoDA-Bench`, component `participant` | Public and versioned; exactly 648 unique case IDs and exact hashes associated with the reported results. |
 | Differential-feature truth, importance ordering, workflow requirements, motif truth, and clean/oracle references used only by scoring | Manuscript release component `evaluator_truth` | Public at publication for reproducibility, but never mounted into or named in an evaluated agent's context. |
 | Per-case scores for all 22 systems, failure/status fields, and exact aggregation inputs | Manuscript release component `results/manuscript_v1` | Public under the immutable `manuscript-v1.0.0` tag and explicitly labeled `legacy-v1-report`; raw provider text may be redacted if redistribution terms require it. |
+| Fixed-denominator revised-manuscript inputs for Table 3, Table 4, Figure 6, and Figure 7, including all-model per-case DRQ | GitHub `results/manuscript_v1_gated/` | Public under `legacy-v1-manuscript-gated`; invalid or incomplete cases contribute zero while remaining in the fixed benchmark or stratum denominator. |
 | Realized two-block paired/coupled cases | Hugging Face v2 paired/coupled extension `xiaokui17/GlycoDA-Bench` | Public supplementary release; no manuscript model scores are attributed to v2. |
 | Agent implementation, system/user prompts, structured schemas, tool descriptions and implementations, stopping/failure policy, metric implementations, rescoring scripts, tests, and model configuration templates | GitHub source repository | Public under the code license and identified by a Git tag/commit. |
 | Complete 22-system inventory, model/API identifiers, decoding settings, evaluation timestamps, source result filenames, run count, and failure policy | GitHub (`configs/models/reported_models.yaml` and `docs/REPRODUCIBILITY.md`) | Public; values must match manuscript tables and captions. |
@@ -60,6 +61,9 @@ implementations, model metadata, rescore scripts, and tests. Large per-case tabl
 released under `results/manuscript_v1` in the manuscript reproduction dataset. The code
 repository additionally provides compact per-system and stratified metric tables and
 representative execution traces requested by the reviewers.
+The auditable fixed-denominator revised-manuscript case grid and derived table/figure
+values are published under `results/manuscript_v1_gated/` together with the exact
+reproduction script and SHA-256 manifest.
 Provider-restricted raw text can be replaced by a sanitized trace that preserves the
 observed tool sequence, intermediate observations, judgments, actions, and failure
 labels.
